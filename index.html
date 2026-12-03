@@ -154,6 +154,7 @@
         .key-rect { fill: var(--key-color); rx: 8; ry: 8; transition: fill 0.15s ease, stroke 0.15s ease; stroke: #1e1e1e; stroke-width: 2px; }
         .key-text { font-family: 'Poppins', sans-serif; text-anchor: middle; dominant-baseline: central; fill: var(--key-text); pointer-events: none; font-weight: 500; }
         .key-group { cursor: grab; }
+        .deco-shape { fill: rgba(255,255,255,0.02); stroke: var(--secondary-text); stroke-width: 2; stroke-dasharray: 4 4; opacity: 0.45; pointer-events: none; }
         
         .key-rect.active { fill: var(--correct) !important; stroke: var(--correct) !important; }
         .key-rect.active-error { fill: var(--error) !important; stroke: var(--error) !important; }
@@ -500,10 +501,32 @@
     const HARDWARE = {
         ansi60: { name: "Standard ANSI 60%", geo: [ {x:0,y:0},{x:1,y:0},{x:2,y:0},{x:3,y:0},{x:4,y:0},{x:5,y:0},{x:6,y:0},{x:7,y:0},{x:8,y:0},{x:9,y:0},{x:10,y:0},{x:11,y:0},{x:12,y:0},{x:13, y:0, w:2}, {x:0, y:1, w:1.5},{x:1.5, y:1},{x:2.5, y:1},{x:3.5, y:1},{x:4.5, y:1},{x:5.5, y:1},{x:6.5, y:1},{x:7.5, y:1},{x:8.5, y:1},{x:9.5, y:1},{x:10.5, y:1},{x:11.5, y:1},{x:12.5, y:1},{x:13.5, y:1, w:1.5}, {x:0, y:2, w:1.75},{x:1.75, y:2},{x:2.75, y:2},{x:3.75, y:2},{x:4.75, y:2},{x:5.75, y:2},{x:6.75, y:2},{x:7.75, y:2},{x:8.75, y:2},{x:9.75, y:2},{x:10.75, y:2},{x:11.75, y:2},{x:12.75, y:2, w:2.25}, {x:0, y:3, w:2.25},{x:2.25, y:3},{x:3.25, y:3},{x:4.25, y:3},{x:5.25, y:3},{x:6.25, y:3},{x:7.25, y:3},{x:8.25, y:3},{x:9.25, y:3},{x:10.25, y:3},{x:11.25, y:3},{x:12.25, y:3, w:2.75}, {x:0, y:4, w:1.25},{x:1.25, y:4, w:1.25},{x:2.5, y:4, w:1.25},{x:3.75, y:4, w:6.25},{x:10, y:4, w:1.25},{x:11.25, y:4, w:1.25},{x:12.5, y:4, w:1.25},{x:13.75, y:4, w:1.25} ], pos: [ "K00","K01","K02","K03","K04","K05","K06","K07","K08","K09","K0A","K0B","K0C","K0D", "K10","K11","K12","K13","K14","K15","K16","K17","K18","K19","K1A","K1B","K1C","K1D", "K20","K21","K22","K23","K24","K25","K26","K27","K28","K29","K2A","K2B","K2C", "K30","K31","K32","K33","K34","K35","K36","K37","K38","K39","K3A","K3B", "K40","K41","K42","K43","K44","K45","K46","K47" ], layouts: { 'qwerty': ['Esc','1','2','3','4','5','6','7','8','9','0','-','=','Backsp','Tab','Q','W','E','R','T','Y','U','I','O','P','[',']','\\','Caps','A','S','D','F','G','H','J','K','L',';','\'','Enter','LShift','Z','X','C','V','B','N','M',',','.','/','RShift','LCtrl','LWin','LAlt','Space','RAlt','RWin','Menu','RCtrl'], 'colemak-dh': ['Esc','1','2','3','4','5','6','7','8','9','0','-','=','Backsp','Tab','Q','W','F','P','B','J','L','U','Y',';','[',']','\\','Caps','A','R','S','T','G','M','N','E','I','O','\'','Enter','LShift','Z','X','C','D','V','K','H',',','.','/','RShift','LCtrl','LWin','LAlt','Space','RAlt','RWin','Menu','RCtrl'], 'dvorak': ['Esc','1','2','3','4','5','6','7','8','9','0','[',']','Backsp','Tab','\'',',','.','P','Y','F','G','C','R','L','/','=','\\','Caps','A','O','E','U','I','D','H','T','N','S','-','Enter','LShift',';','Q','J','K','X','B','M','W','V','Z','RShift','LCtrl','LWin','LAlt','Space','RAlt','RWin','Menu','RCtrl'] } },
         glove80: { name: "MoErgo Glove80", geo: [ {"x": 0, "y": 0.5}, {"x": 1, "y": 0.5}, {"x": 2, "y": 0}, {"x": 3, "y": 0}, {"x": 4, "y": 0}, {"x": 13, "y": 0}, {"x": 14, "y": 0}, {"x": 15, "y": 0}, {"x": 16, "y": 0.5}, {"x": 17, "y": 0.5}, {"x": 0, "y": 1.5}, {"x": 1, "y": 1.5}, {"x": 2, "y": 1}, {"x": 3, "y": 1}, {"x": 4, "y": 1}, {"x": 5, "y": 1}, {"x": 12, "y": 1}, {"x": 13, "y": 1}, {"x": 14, "y": 1}, {"x": 15, "y": 1}, {"x": 16, "y": 1.5}, {"x": 17, "y": 1.5}, {"x": 0, "y": 2.5}, {"x": 1, "y": 2.5}, {"x": 2, "y": 2}, {"x": 3, "y": 2}, {"x": 4, "y": 2}, {"x": 5, "y": 2}, {"x": 12, "y": 2}, {"x": 13, "y": 2}, {"x": 14, "y": 2}, {"x": 15, "y": 2}, {"x": 16, "y": 2.5}, {"x": 17, "y": 2.5}, {"x": 0, "y": 3.5}, {"x": 1, "y": 3.5}, {"x": 2, "y": 3}, {"x": 3, "y": 3}, {"x": 4, "y": 3}, {"x": 5, "y": 3}, {"x": 12, "y": 3}, {"x": 13, "y": 3}, {"x": 14, "y": 3}, {"x": 15, "y": 3}, {"x": 16, "y": 3.5}, {"x": 17, "y": 3.5}, {"x": 0, "y": 4.5}, {"x": 1, "y": 4.5}, {"x": 2, "y": 4}, {"x": 3, "y": 4}, {"x": 4, "y": 4}, {"x": 5, "y": 4}, {"x": 6.4, "y": 4, "r": 20, "rx": 4, "ry": 4}, {"x": 7.8, "y": 3.3, "r": 30, "rx": 4, "ry": 3.3}, {"x": 10.1, "y": 1.5, "r": 45, "rx": 4, "ry": 1.5}, {"x": 7, "y": 1.5, "r": -45, "rx": 14, "ry": 1.5}, {"x": 9.3, "y": 3.3, "r": -30, "rx": 14, "ry": 3.3}, {"x": 10.7, "y": 4, "r": -20, "rx": 14, "ry": 4}, {"x": 12, "y": 4}, {"x": 13, "y": 4}, {"x": 14, "y": 4}, {"x": 15, "y": 4}, {"x": 16, "y": 4.5}, {"x": 17, "y": 4.5}, {"x": 0, "y": 5.5}, {"x": 1, "y": 5.5}, {"x": 2, "y": 5}, {"x": 3, "y": 5}, {"x": 4, "y": 5}, {"x": 5.3, "y": 5.4, "r": 15, "rx": 4, "ry": 5.4}, {"x": 6.6, "y": 5, "r": 25, "rx": 4, "ry": 5}, {"x": 9, "y": 3.2, "r": 45, "rx": 4, "ry": 3.2}, {"x": 8, "y": 3.2, "r": -45, "rx": 14, "ry": 3.2}, {"x": 10.4, "y": 5, "r": -25, "rx": 14, "ry": 5}, {"x": 11.7, "y": 5.4, "r": -15, "rx": 14, "ry": 5.4}, {"x": 13, "y": 5}, {"x": 14, "y": 5}, {"x": 15, "y": 5}, {"x": 16, "y": 5.5}, {"x": 17, "y": 5.5} ], pos: [ "LH_C6R1", "LH_C5R1", "LH_C4R1", "LH_C3R1", "LH_C2R1", "RH_C2R1", "RH_C3R1", "RH_C4R1", "RH_C5R1", "RH_C6R1", "LH_C6R2", "LH_C5R2", "LH_C4R2", "LH_C3R2", "LH_C2R2", "LH_C1R2", "RH_C1R2", "RH_C2R2", "RH_C3R2", "RH_C4R2", "RH_C5R2", "RH_C6R2", "LH_C6R3", "LH_C5R3", "LH_C4R3", "LH_C3R3", "LH_C2R3", "LH_C1R3", "RH_C1R3", "RH_C2R3", "RH_C3R3", "RH_C4R3", "RH_C5R3", "RH_C6R3", "LH_C6R4", "LH_C5R4", "LH_C4R4", "LH_C3R4", "LH_C2R4", "LH_C1R4", "RH_C1R4", "RH_C2R4", "RH_C3R4", "RH_C4R4", "RH_C5R4", "RH_C6R4", "LH_C6R5", "LH_C5R5", "LH_C4R5", "LH_C3R5", "LH_C2R5", "LH_C1R5", "LH_T1", "LH_T2", "LH_T3", "RH_T3", "RH_T2", "RH_T1", "RH_C1R5", "RH_C2R5", "RH_C3R5", "RH_C4R5", "RH_C5R5", "RH_C6R5", "LH_C6R6", "LH_C5R6", "LH_C4R6", "LH_C3R6", "LH_C2R6", "LH_T4", "LH_T5", "LH_T6", "RH_T6", "RH_T5", "RH_T4", "RH_C2R6", "RH_C3R6", "RH_C4R6", "RH_C5R6", "RH_C6R6" ], layouts: { 'qwerty': ['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','=','1','2','3','4','5','6','7','8','9','0','-','Tab','Q','W','E','R','T','Y','U','I','O','P','\\','Esc','A','S','D','F','G','H','J','K','L',';','\'','`','Z','X','C','V','B','LShift','LCtrl','Lower','LGUI','RCtrl','RShift','N','M',',','.','/','PgUp','Magic','Home','End','Left','Right','Backsp','Delete','LAlt','RAlt','Enter','Space','Up','Down','[',']','PgDn'], 'colemak-dh': ['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','=','1','2','3','4','5','6','7','8','9','0','-','Tab','Q','W','F','P','B','J','L','U','Y',';','\\','Esc','A','R','S','T','G','M','N','E','I','O','\'','`','Z','X','C','D','V','LShift','LCtrl','Lower','LGUI','RCtrl','RShift','K','H',',','.','/','PgUp','Magic','Home','End','Left','Right','Backsp','Delete','LAlt','RAlt','Enter','Space','Up','Down','[',']','PgDn'], 'dvorak': ['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','=','1','2','3','4','5','6','7','8','9','0','-','Tab','\'',',','.','P','Y','F','G','C','R','L','/','Esc','A','O','E','U','I','D','H','T','N','S','\\','`',';','Q','J','K','X','LShift','LCtrl','Lower','LGUI','RCtrl','RShift','B','M','W','V','Z','PgUp','Magic','Home','End','Left','Right','Backsp','Delete','LAlt','RAlt','Enter','Space','Up','Down','[',']','PgDn'] } },
-        go60: { name: "MoErgo Go60", geo: [ { "x": 0, "y": 0.9 }, { "x": 1, "y": 0.9 }, { "x": 2, "y": 0.25 }, { "x": 3, "y": 0 }, { "x": 4, "y": 0.15 }, { "x": 5, "y": 0.25 }, { "x": 11, "y": 0.25 }, { "x": 12, "y": 0.15 }, { "x": 13, "y": 0 }, { "x": 14, "y": 0.25 }, { "x": 15, "y": 0.9 }, { "x": 16, "y": 0.9 }, { "x": 0, "y": 1.9 }, { "x": 1, "y": 1.9 }, { "x": 2, "y": 1.25 }, { "x": 3, "y": 1 }, { "x": 4, "y": 1.15 }, { "x": 5, "y": 1.25 }, { "x": 11, "y": 1.25 }, { "x": 12, "y": 1.15 }, { "x": 13, "y": 1 }, { "x": 14, "y": 1.25 }, { "x": 15, "y": 1.9 }, { "x": 16, "y": 1.9 }, { "x": 0, "y": 2.9 }, { "x": 1, "y": 2.9 }, { "x": 2, "y": 2.25 }, { "x": 3, "y": 2 }, { "x": 4, "y": 2.15 }, { "x": 5, "y": 2.25 }, { "x": 11, "y": 2.25 }, { "x": 12, "y": 2.15 }, { "x": 13, "y": 2 }, { "x": 14, "y": 2.25 }, { "x": 15, "y": 2.9 }, { "x": 16, "y": 2.9 }, { "x": 0, "y": 3.9 }, { "x": 1, "y": 3.9 }, { "x": 2, "y": 3.25 }, { "x": 3, "y": 3 }, { "x": 4, "y": 3.15 }, { "x": 5, "y": 3.25 }, { "x": 11, "y": 3.25 }, { "x": 12, "y": 3.15 }, { "x": 13, "y": 3 }, { "x": 14, "y": 3.25 }, { "x": 15, "y": 3.9 }, { "x": 16, "y": 3.9 }, { "x": 2, "y": 4.25 }, { "x": 3, "y": 4 }, { "x": 4, "y": 4.15 }, { "x": 12, "y": 4.15 }, { "x": 13, "y": 4 }, { "x": 14, "y": 4.25 }, { "x": 4, "y": 4.25, "r": 15, "rx": 4.5, "ry": 9 }, { "x": 4, "y": 4.25, "r": 30, "rx": 4.5, "ry": 9 }, { "x": 4, "y": 4.25, "r": 45, "rx": 4.5, "ry": 9 }, { "x": 12, "y": 4.25, "r": -45, "rx": 12.5, "ry": 9 }, { "x": 12, "y": 4.25, "r": -30, "rx": 12.5, "ry": 9 }, { "x": 12, "y": 4.25, "r": -15, "rx": 12.5, "ry": 9 } ], pos: [ "LH_C6R1", "LH_C5R1", "LH_C4R1", "LH_C3R1", "LH_C2R1", "LH_C1R1", "RH_C1R1", "RH_C2R1", "RH_C3R1", "RH_C4R1", "RH_C5R1", "RH_C6R1", "LH_C6R2", "LH_C5R2", "LH_C4R2", "LH_C3R2", "LH_C2R2", "LH_C1R2", "RH_C1R2", "RH_C2R2", "RH_C3R2", "RH_C4R2", "RH_C5R2", "RH_C6R2", "LH_C6R3", "LH_C5R3", "LH_C4R3", "LH_C3R3", "LH_C2R3", "LH_C1R3", "RH_C1R3", "RH_C2R3", "RH_C3R3", "RH_C4R3", "RH_C5R3", "RH_C6R3", "LH_C6R4", "LH_C5R4", "LH_C4R4", "LH_C3R4", "LH_C2R4", "LH_C1R4", "RH_C1R4", "RH_C2R4", "RH_C3R4", "RH_C4R4", "RH_C5R4", "RH_C6R4", "LH_C4R5", "LH_C3R5", "LH_C2R5", "RH_C2R5", "RH_C3R5", "RH_C4R5", "LH_T1", "LH_T2", "LH_T3", "RH_T3", "RH_T2", "RH_T1" ], layouts: { 'qwerty': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','Q','W','E','R','T','Y','U','I','O','P','\\','Esc','A','S','D','F','G','H','J','K','L',';','\'','`','Z','X','C','V','B','N','M',',','.','/','PgUp','LCtrl','LAlt','LGUI','RGUI','RAlt','RCtrl','Backsp','Delete','LShift','RShift','Enter','Space'], 'colemak-dh': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','Q','W','F','P','B','J','L','U','Y',';','\\','Esc','A','R','S','T','G','M','N','E','I','O','\'','`','Z','X','C','D','V','K','H',',','.','/','PgUp','LCtrl','LAlt','LGUI','RGUI','RAlt','RCtrl','Backsp','Delete','LShift','RShift','Enter','Space'], 'dvorak': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','\'',',','.','P','Y','F','G','C','R','L','/','Esc','A','O','E','U','I','D','H','T','N','S','\\','`',';','Q','J','K','X','B','M','W','V','Z','PgUp','LCtrl','LAlt','LGUI','RGUI','RAlt','RCtrl','Backsp','Delete','LShift','RShift','Enter','Space'] } },
+        go60: { name: "MoErgo Go60", geo: [{"x": 0, "y": 0.82}, {"x": 1.07, "y": 0.82}, {"x": 2.18, "y": 0.18}, {"x": 3.29, "y": 0}, {"x": 4.43, "y": 0.17}, {"x": 5.49, "y": 0.26}, {"x": 13.47, "y": 0.26}, {"x": 14.53, "y": 0.17}, {"x": 15.67, "y": 0}, {"x": 16.78, "y": 0.18}, {"x": 17.89, "y": 0.82}, {"x": 18.96, "y": 0.82}, {"x": 0, "y": 1.82}, {"x": 1.07, "y": 1.82}, {"x": 2.18, "y": 1.18}, {"x": 3.29, "y": 1}, {"x": 4.43, "y": 1.17}, {"x": 5.49, "y": 1.26}, {"x": 13.47, "y": 1.26}, {"x": 14.53, "y": 1.17}, {"x": 15.67, "y": 1}, {"x": 16.78, "y": 1.18}, {"x": 17.89, "y": 1.82}, {"x": 18.96, "y": 1.82}, {"x": 0, "y": 2.82}, {"x": 1.07, "y": 2.82}, {"x": 2.18, "y": 2.18}, {"x": 3.29, "y": 2}, {"x": 4.43, "y": 2.17}, {"x": 5.49, "y": 2.26}, {"x": 13.47, "y": 2.26}, {"x": 14.53, "y": 2.17}, {"x": 15.67, "y": 2}, {"x": 16.78, "y": 2.18}, {"x": 17.89, "y": 2.82}, {"x": 18.96, "y": 2.82}, {"x": 0, "y": 3.82}, {"x": 1.07, "y": 3.82}, {"x": 2.18, "y": 3.18}, {"x": 3.29, "y": 3}, {"x": 4.43, "y": 3.17}, {"x": 5.49, "y": 3.26}, {"x": 13.47, "y": 3.26}, {"x": 14.53, "y": 3.17}, {"x": 15.67, "y": 3}, {"x": 16.78, "y": 3.18}, {"x": 17.89, "y": 3.82}, {"x": 18.96, "y": 3.82}, {"x": 2.18, "y": 4.18}, {"x": 3.29, "y": 4}, {"x": 4.43, "y": 4.17}, {"x": 14.53, "y": 4.17}, {"x": 15.67, "y": 4}, {"x": 16.78, "y": 4.18}, {"x": 5.58, "y": 4.42, "r": 14, "rx": 6.08, "ry": 4.92}, {"x": 6.65, "y": 4.82, "r": 29, "rx": 7.15, "ry": 5.32}, {"x": 7.56, "y": 5.47, "r": 43, "rx": 8.06, "ry": 5.97}, {"x": 11.4, "y": 5.47, "r": -43, "rx": 11.9, "ry": 5.97}, {"x": 12.31, "y": 4.82, "r": -29, "rx": 12.81, "ry": 5.32}, {"x": 13.38, "y": 4.42, "r": -14, "rx": 13.88, "ry": 4.92}], deco: [{"shape": "circle", "x": 6.89, "y": 1.84, "w": 2.74, "h": 2.74}, {"shape": "circle", "x": 10.33, "y": 1.84, "w": 2.74, "h": 2.74}], pos: [ "LH_C6R1", "LH_C5R1", "LH_C4R1", "LH_C3R1", "LH_C2R1", "LH_C1R1", "RH_C1R1", "RH_C2R1", "RH_C3R1", "RH_C4R1", "RH_C5R1", "RH_C6R1", "LH_C6R2", "LH_C5R2", "LH_C4R2", "LH_C3R2", "LH_C2R2", "LH_C1R2", "RH_C1R2", "RH_C2R2", "RH_C3R2", "RH_C4R2", "RH_C5R2", "RH_C6R2", "LH_C6R3", "LH_C5R3", "LH_C4R3", "LH_C3R3", "LH_C2R3", "LH_C1R3", "RH_C1R3", "RH_C2R3", "RH_C3R3", "RH_C4R3", "RH_C5R3", "RH_C6R3", "LH_C6R4", "LH_C5R4", "LH_C4R4", "LH_C3R4", "LH_C2R4", "LH_C1R4", "RH_C1R4", "RH_C2R4", "RH_C3R4", "RH_C4R4", "RH_C5R4", "RH_C6R4", "LH_C4R5", "LH_C3R5", "LH_C2R5", "RH_C2R5", "RH_C3R5", "RH_C4R5", "LH_T1", "LH_T2", "LH_T3", "RH_T3", "RH_T2", "RH_T1" ], layouts: { 'qwerty': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','Q','W','E','R','T','Y','U','I','O','P','\\','Esc','A','S','D','F','G','H','J','K','L',';','\'','`','Z','X','C','V','B','N','M',',','.','/','PgUp','LCtrl','LAlt','LGUI','RGUI','RAlt','RCtrl','Backsp','Delete','LShift','RShift','Enter','Space'], 'colemak-dh': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','Q','W','F','P','B','J','L','U','Y',';','\\','Esc','A','R','S','T','G','M','N','E','I','O','\'','`','Z','X','C','D','V','K','H',',','.','/','PgUp','LCtrl','LAlt','LGUI','RGUI','RAlt','RCtrl','Backsp','Delete','LShift','RShift','Enter','Space'], 'dvorak': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','\'',',','.','P','Y','F','G','C','R','L','/','Esc','A','O','E','U','I','D','H','T','N','S','\\','`',';','Q','J','K','X','B','M','W','V','Z','PgUp','LCtrl','LAlt','LGUI','RGUI','RAlt','RCtrl','Backsp','Delete','LShift','RShift','Enter','Space'] } },
         corne: { name: "Corne (42-key)", geo: [ {"x": 0, "y": 0.375}, {"x": 1, "y": 0.375}, {"x": 2, "y": 0.125}, {"x": 3, "y": 0}, {"x": 4, "y": 0.125}, {"x": 5, "y": 0.25}, {"x": 9, "y": 0.25}, {"x": 10, "y": 0.125}, {"x": 11, "y": 0}, {"x": 12, "y": 0.125}, {"x": 13, "y": 0.375}, {"x": 14, "y": 0.375}, {"x": 0, "y": 1.375}, {"x": 1, "y": 1.375}, {"x": 2, "y": 1.125}, {"x": 3, "y": 1}, {"x": 4, "y": 1.125}, {"x": 5, "y": 1.25}, {"x": 9, "y": 1.25}, {"x": 10, "y": 1.125}, {"x": 11, "y": 1}, {"x": 12, "y": 1.125}, {"x": 13, "y": 1.375}, {"x": 14, "y": 1.375}, {"x": 0, "y": 2.375}, {"x": 1, "y": 2.375}, {"x": 2, "y": 2.125}, {"x": 3, "y": 2}, {"x": 4, "y": 2.125}, {"x": 5, "y": 2.25}, {"x": 9, "y": 2.25}, {"x": 10, "y": 2.125}, {"x": 11, "y": 2}, {"x": 12, "y": 2.125}, {"x": 13, "y": 2.375}, {"x": 14, "y": 2.375}, {"x": 3.5, "y": 3.158}, {"x": 4.6, "y": 3.305, "r": 15, "rx": 5.1, "ry": 3.805}, {"x": 5.77, "y": 3.255, "h": 1.5, "r": 30, "rx": 6.27, "ry": 4.005}, {"x": 8.23, "y": 3.255, "h": 1.5, "r": -30, "rx": 8.73, "ry": 4.005}, {"x": 9.4, "y": 3.305, "r": -15, "rx": 9.9, "ry": 3.805}, {"x": 10.5, "y": 3.158} ], pos: [ "L_C0R0", "L_C1R0", "L_C2R0", "L_C3R0", "L_C4R0", "L_C5R0", "R_C0R0", "R_C1R0", "R_C2R0", "R_C3R0", "R_C4R0", "R_C5R0", "L_C0R1", "L_C1R1", "L_C2R1", "L_C3R1", "L_C4R1", "L_C5R1", "R_C0R1", "R_C1R1", "R_C2R1", "R_C3R1", "R_C4R1", "R_C5R1", "L_C0R2", "L_C1R2", "L_C2R2", "L_C3R2", "L_C4R2", "L_C5R2", "R_C0R2", "R_C1R2", "R_C2R2", "R_C3R2", "R_C4R2", "R_C5R2", "L_T1", "L_T2", "L_T3", "R_T1", "R_T2", "R_T3" ], layouts: { 'qwerty': ['Tab','Q','W','E','R','T','Y','U','I','O','P','Backsp','LCtrl','A','S','D','F','G','H','J','K','L',';','\'','LShift','Z','X','C','V','B','N','M',',','.','/','Esc','LGUI','Lower','Space','Enter','Raise','RAlt'], 'colemak-dh': ['Tab','Q','W','F','P','B','J','L','U','Y',';','Backsp','LCtrl','A','R','S','T','G','M','N','E','I','O','\'','LShift','Z','X','C','D','V','K','H',',','.','/','Esc','LGUI','Lower','Space','Enter','Raise','RAlt'], 'dvorak': ['Tab','\'',',','.','P','Y','F','G','C','R','L','Backsp','LCtrl','A','O','E','U','I','D','H','T','N','S','/','LShift',';','Q','J','K','X','B','M','W','V','Z','Esc','LGUI','Lower','Space','Enter','Raise','RAlt'] } },
-        voyager: { name: "ZSA Voyager", geo: [ { "x": 0, "y": 0.8 }, { "x": 1, "y": 0.8 }, { "x": 2, "y": 0.6 }, { "x": 3, "y": 0.4 }, { "x": 4, "y": 0.7 }, { "x": 5, "y": 0.9 }, { "x": 9.5, "y": 0.9 }, { "x": 10.5, "y": 0.7 }, { "x": 11.5, "y": 0.4 }, { "x": 12.5, "y": 0.6 }, { "x": 13.5, "y": 0.8 }, { "x": 14.5, "y": 0.8 }, { "x": 0, "y": 1.8 }, { "x": 1, "y": 1.8 }, { "x": 2, "y": 1.6 }, { "x": 3, "y": 1.4 }, { "x": 4, "y": 1.7 }, { "x": 5, "y": 1.9 }, { "x": 9.5, "y": 1.9 }, { "x": 10.5, "y": 1.7 }, { "x": 11.5, "y": 1.4 }, { "x": 12.5, "y": 1.6 }, { "x": 13.5, "y": 1.8 }, { "x": 14.5, "y": 1.8 }, { "x": 0, "y": 2.8 }, { "x": 1, "y": 2.8 }, { "x": 2, "y": 2.6 }, { "x": 3, "y": 2.4 }, { "x": 4, "y": 2.7 }, { "x": 5, "y": 2.9 }, { "x": 9.5, "y": 2.9 }, { "x": 10.5, "y": 2.7 }, { "x": 11.5, "y": 2.4 }, { "x": 12.5, "y": 2.6 }, { "x": 13.5, "y": 2.8 }, { "x": 14.5, "y": 2.8 }, { "x": 0, "y": 3.8 }, { "x": 1, "y": 3.8 }, { "x": 2, "y": 3.6 }, { "x": 3, "y": 3.4 }, { "x": 4, "y": 3.7 }, { "x": 5, "y": 3.9 }, { "x": 9.5, "y": 3.9 }, { "x": 10.5, "y": 3.7 }, { "x": 11.5, "y": 3.4 }, { "x": 12.5, "y": 3.6 }, { "x": 13.5, "y": 3.8 }, { "x": 14.5, "y": 3.8 }, { "x": 3.3, "y": 4.3, "r": 30, "rx": 3.2, "ry": 8.4 }, { "x": 3.3, "y": 4.3, "r": 30, "rx": 2.5, "ry": 10.2, "h": 1.4 }, { "x": 11.2, "y": 4.3, "r": -30, "rx": 13.0, "ry": 10.2, "h": 1.4 }, { "x": 11.2, "y": 4.3, "r": -30, "rx": 12.3, "ry": 8.4 } ], pos: [ "L_C0R0", "L_C1R0", "L_C2R0", "L_C3R0", "L_C4R0", "L_C5R0", "R_C0R0", "R_C1R0", "R_C2R0", "R_C3R0", "R_C4R0", "R_C5R0", "L_C0R1", "L_C1R1", "L_C2R1", "L_C3R1", "L_C4R1", "L_C5R1", "R_C0R1", "R_C1R1", "R_C2R1", "R_C3R1", "R_C4R1", "R_C5R1", "L_C0R2", "L_C1R2", "L_C2R2", "L_C3R2", "L_C4R2", "L_C5R2", "R_C0R2", "R_C1R2", "R_C2R2", "R_C3R2", "R_C4R2", "R_C5R2", "L_C0R3", "L_C1R3", "L_C2R3", "L_C3R3", "L_C4R3", "L_C5R3", "R_C0R3", "R_C1R3", "R_C2R3", "R_C3R3", "R_C4R3", "R_C5R3", "L_T1", "L_T2", "R_T1", "R_T2" ], layouts: { 'qwerty': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','Q','W','E','R','T','Y','U','I','O','P','\\','Caps','A','S','D','F','G','H','J','K','L',';','\'','LShift','Z','X','C','V','B','N','M',',','.','/','RShift','Space','Backsp','Enter','Space'], 'colemak-dh': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','Q','W','F','P','B','J','L','U','Y',';','\\','Caps','A','R','S','T','G','M','N','E','I','O','\'','LShift','Z','X','C','D','V','K','H',',','.','/','RShift','Space','Backsp','Enter','Space'], 'dvorak': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','\'',',','.','P','Y','F','G','C','R','L','/','Caps','A','O','E','U','I','D','H','T','N','S','\\','LShift',';','Q','J','K','X','B','M','W','V','Z','RShift','Space','Backsp','Enter','Space'] } }
+        voyager: { name: "ZSA Voyager", geo: [ { "x": 0, "y": 0.8 }, { "x": 1, "y": 0.8 }, { "x": 2, "y": 0.6 }, { "x": 3, "y": 0.4 }, { "x": 4, "y": 0.7 }, { "x": 5, "y": 0.9 }, { "x": 9.5, "y": 0.9 }, { "x": 10.5, "y": 0.7 }, { "x": 11.5, "y": 0.4 }, { "x": 12.5, "y": 0.6 }, { "x": 13.5, "y": 0.8 }, { "x": 14.5, "y": 0.8 }, { "x": 0, "y": 1.8 }, { "x": 1, "y": 1.8 }, { "x": 2, "y": 1.6 }, { "x": 3, "y": 1.4 }, { "x": 4, "y": 1.7 }, { "x": 5, "y": 1.9 }, { "x": 9.5, "y": 1.9 }, { "x": 10.5, "y": 1.7 }, { "x": 11.5, "y": 1.4 }, { "x": 12.5, "y": 1.6 }, { "x": 13.5, "y": 1.8 }, { "x": 14.5, "y": 1.8 }, { "x": 0, "y": 2.8 }, { "x": 1, "y": 2.8 }, { "x": 2, "y": 2.6 }, { "x": 3, "y": 2.4 }, { "x": 4, "y": 2.7 }, { "x": 5, "y": 2.9 }, { "x": 9.5, "y": 2.9 }, { "x": 10.5, "y": 2.7 }, { "x": 11.5, "y": 2.4 }, { "x": 12.5, "y": 2.6 }, { "x": 13.5, "y": 2.8 }, { "x": 14.5, "y": 2.8 }, { "x": 0, "y": 3.8 }, { "x": 1, "y": 3.8 }, { "x": 2, "y": 3.6 }, { "x": 3, "y": 3.4 }, { "x": 4, "y": 3.7 }, { "x": 5, "y": 3.9 }, { "x": 9.5, "y": 3.9 }, { "x": 10.5, "y": 3.7 }, { "x": 11.5, "y": 3.4 }, { "x": 12.5, "y": 3.6 }, { "x": 13.5, "y": 3.8 }, { "x": 14.5, "y": 3.8 }, { "x": 3.3, "y": 4.3, "r": 30, "rx": 3.2, "ry": 8.4 }, { "x": 3.3, "y": 4.3, "r": 30, "rx": 2.5, "ry": 10.2, "h": 1.4 }, { "x": 11.2, "y": 4.3, "r": -30, "rx": 13.0, "ry": 10.2, "h": 1.4 }, { "x": 11.2, "y": 4.3, "r": -30, "rx": 12.3, "ry": 8.4 } ], pos: [ "L_C0R0", "L_C1R0", "L_C2R0", "L_C3R0", "L_C4R0", "L_C5R0", "R_C0R0", "R_C1R0", "R_C2R0", "R_C3R0", "R_C4R0", "R_C5R0", "L_C0R1", "L_C1R1", "L_C2R1", "L_C3R1", "L_C4R1", "L_C5R1", "R_C0R1", "R_C1R1", "R_C2R1", "R_C3R1", "R_C4R1", "R_C5R1", "L_C0R2", "L_C1R2", "L_C2R2", "L_C3R2", "L_C4R2", "L_C5R2", "R_C0R2", "R_C1R2", "R_C2R2", "R_C3R2", "R_C4R2", "R_C5R2", "L_C0R3", "L_C1R3", "L_C2R3", "L_C3R3", "L_C4R3", "L_C5R3", "R_C0R3", "R_C1R3", "R_C2R3", "R_C3R3", "R_C4R3", "R_C5R3", "L_T1", "L_T2", "R_T1", "R_T2" ], layouts: { 'qwerty': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','Q','W','E','R','T','Y','U','I','O','P','\\','Caps','A','S','D','F','G','H','J','K','L',';','\'','LShift','Z','X','C','V','B','N','M',',','.','/','RShift','Space','Backsp','Enter','Space'], 'colemak-dh': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','Q','W','F','P','B','J','L','U','Y',';','\\','Caps','A','R','S','T','G','M','N','E','I','O','\'','LShift','Z','X','C','D','V','K','H',',','.','/','RShift','Space','Backsp','Enter','Space'], 'dvorak': ['=','1','2','3','4','5','6','7','8','9','0','-','Tab','\'',',','.','P','Y','F','G','C','R','L','/','Caps','A','O','E','U','I','D','H','T','N','S','\\','LShift',';','Q','J','K','X','B','M','W','V','Z','RShift','Space','Backsp','Enter','Space'] } },
+        orcaecho: { name: "Keychron Orca Echo", geo: [{"x": 0, "y": 0.375}, {"x": 1, "y": 0.375}, {"x": 2, "y": 0.125}, {"x": 3, "y": 0}, {"x": 4, "y": 0.125}, {"x": 5, "y": 0.25}, {"x": 10.5, "y": 0.25}, {"x": 11.5, "y": 0.125}, {"x": 12.5, "y": 0}, {"x": 13.5, "y": 0.125}, {"x": 14.5, "y": 0.375}, {"x": 15.5, "y": 0.375}, {"x": 0, "y": 1.375}, {"x": 1, "y": 1.375}, {"x": 2, "y": 1.125}, {"x": 3, "y": 1}, {"x": 4, "y": 1.125}, {"x": 5, "y": 1.25}, {"x": 10.5, "y": 1.25}, {"x": 11.5, "y": 1.125}, {"x": 12.5, "y": 1}, {"x": 13.5, "y": 1.125}, {"x": 14.5, "y": 1.375}, {"x": 15.5, "y": 1.375}, {"x": 0, "y": 2.375}, {"x": 1, "y": 2.375}, {"x": 2, "y": 2.125}, {"x": 3, "y": 2}, {"x": 4, "y": 2.125}, {"x": 5, "y": 2.25}, {"x": 6, "y": 2.5}, {"x": 9.5, "y": 2.5}, {"x": 10.5, "y": 2.25}, {"x": 11.5, "y": 2.125}, {"x": 12.5, "y": 2}, {"x": 13.5, "y": 2.125}, {"x": 14.5, "y": 2.375}, {"x": 15.5, "y": 2.375}, {"x": 0, "y": 3.375}, {"x": 1, "y": 3.375}, {"x": 2, "y": 3.125}, {"x": 3, "y": 3.125}, {"x": 4, "y": 3.25}, {"x": 5.2, "y": 3.6, "r": 25, "rx": 5.2, "ry": 3.6}, {"x": 11.5, "y": 3.125}, {"x": 12.5, "y": 3.125}, {"x": 13.5, "y": 3.375}, {"x": 14.5, "y": 3.375}, {"x": 15.5, "y": 3.375}], deco: [{"shape": "rect", "x": 6.1, "y": 0.25, "w": 0.8, "h": 2.1}, {"shape": "rect", "x": 9.6, "y": 0.25, "w": 0.8, "h": 2.1}, {"shape": "rect", "x": 6.2, "y": 4.177, "w": 0.6, "h": 1.1, "r": 25, "rx": 6.2, "ry": 4.177}, {"shape": "circle", "x": 9.95, "y": 3.6, "w": 1.4, "h": 1.4}], pos: ["L_C0R0", "L_C1R0", "L_C2R0", "L_C3R0", "L_C4R0", "L_C5R0", "R_C5R0", "R_C4R0", "R_C3R0", "R_C2R0", "R_C1R0", "R_C0R0", "L_C0R1", "L_C1R1", "L_C2R1", "L_C3R1", "L_C4R1", "L_C5R1", "R_C5R1", "R_C4R1", "R_C3R1", "R_C2R1", "R_C1R1", "R_C0R1", "L_C0R2", "L_C1R2", "L_C2R2", "L_C3R2", "L_C4R2", "L_C5R2", "L_C6R2", "R_C6R2", "R_C5R2", "R_C4R2", "R_C3R2", "R_C2R2", "R_C1R2", "R_C0R2", "L_C0R3", "L_C1R3", "L_C2R3", "L_T1", "L_T2", "L_T3", "R_T1", "R_T2", "R_C2R3", "R_C1R3", "R_C0R3"], layouts: { 'qwerty': ['Esc', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'Backsp', 'Tab', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', 'Enter', 'LShift', 'Z', 'X', 'C', 'V', 'B', 'Caps', 'B', 'N', 'M', ',', '.', '/', '-', 'LCtrl', 'LAlt', 'LGUI', 'fn2', 'fn1', 'Space', 'Space', 'M1', 'M2', 'M3', 'M4'], 'colemak-dh': ['Esc', 'Q', 'W', 'F', 'P', 'B', 'J', 'L', 'U', 'Y', ';', 'Backsp', 'Tab', 'A', 'R', 'S', 'T', 'G', 'M', 'N', 'E', 'I', 'O', 'Enter', 'LShift', 'Z', 'X', 'C', 'D', 'V', 'Caps', 'NONE', 'K', 'H', ',', '.', '/', '-', 'LCtrl', 'LAlt', 'LGUI', 'fn2', 'fn1', 'Space', 'Space', 'M1', 'M2', 'M3', 'M4'], 'dvorak': ['Esc', '\'', ',', '.', 'P', 'Y', 'F', 'G', 'C', 'R', 'L', 'Backsp', 'Tab', 'A', 'O', 'E', 'U', 'I', 'D', 'H', 'T', 'N', 'S', 'Enter', 'LShift', ';', 'Q', 'J', 'K', 'X', 'Caps', '/', 'B', 'M', 'W', 'V', 'Z', '-', 'LCtrl', 'LAlt', 'LGUI', 'fn2', 'fn1', 'Space', 'Space', 'M1', 'M2', 'M3', 'M4'] } }
     };
+
+
+    // Corne 3x5 / Sweep / Ferris (36-key): the Corne without its outer column. 34-key boards
+    // (Sweep, Ferris) simply have no third thumb key. Derived from the Corne so they stay in sync.
+
+    // ?kb=<id> launch links. Aliases resolve to a HARDWARE key; the first id listed is the canonical URL value.
+    const KB_ALIASES = {
+        go60: 'go60', glove80: 'glove80', corne: 'corne', voyager: 'voyager', ansi60: 'ansi60',
+        orca: 'orcaecho', orcaecho: 'orcaecho', echo: 'orcaecho'
+    };
+    const KB_URL_ID = { orcaecho: 'orca' };
+    function resolveKb(v) { return KB_ALIASES[String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '')]; }
+    function syncKbUrl() {
+        try { const u = new URL(location.href); u.searchParams.set('kb', KB_URL_ID[config.hw] || config.hw); history.replaceState(null, '', u); } catch (e) {}
+    }
+    function applyKbParam() {
+        let hw; try { hw = resolveKb(new URLSearchParams(location.search).get('kb')); } catch (e) {}
+        if (!hw || !HARDWARE[hw]) return;
+        if (hw !== config.hw) { config.hw = hw; resetToKeyboardDefaults(); saveConfig(); }
+        DOM.hwSelect.value = config.hw;
+    }
 
     const ZMK_EXCEPTIONS = {
         'N1':'1', 'N2':'2', 'N3':'3', 'N4':'4', 'N5':'5', 'N6':'6', 'N7':'7', 'N8':'8', 'N9':'9', 'N0':'0',
@@ -692,7 +715,9 @@
        ========================================================================== */
     function loadConfig() {
         const saved = localStorage.getItem('moosytype_cfg');
-        if (saved) config = { ...config, ...JSON.parse(saved) };
+        if (saved) { try { config = { ...config, ...JSON.parse(saved) }; } catch(e) { console.warn('Bad saved config, using defaults'); } }
+        if (!HARDWARE[config.hw]) config.hw = 'go60';
+        sanitizeLayoutForHw(true);
         
         DOM.hwSelect.value = config.hw;
 
@@ -723,6 +748,64 @@
     }
 
     function saveConfig() { localStorage.setItem('moosytype_cfg', JSON.stringify(config)); }
+
+    /* ==========================================================================
+       KEYBOARD SWITCHING (never leave the keyboard blank)
+       Custom JSON / dragged maps are keyed by one board's key positions, so they
+       are meaningless on another board. Switching boards returns to defaults.
+       ========================================================================== */
+    function syncCustomOptions() {
+        const want = (sel, val, on, label) => {
+            const has = Array.from(sel.options).some(o => o.value === val);
+            if (on && !has) sel.add(new Option(label, val));
+            if (!on && has) sel.remove(Array.from(sel.options).findIndex(o => o.value === val));
+        };
+        want(DOM.sourceSelect, 'custom_json', !!config.sourceJsonMap, 'Custom JSON');
+        want(DOM.targetSelect, 'custom_json', !!config.targetJsonMap, 'Custom JSON');
+        want(DOM.targetSelect, 'custom_dragged', !!config.draggedMap, 'Custom (Dragged)');
+        DOM.sourceSelect.value = config.sourceKey;
+        DOM.targetSelect.value = config.tgt;
+    }
+
+    function resetToKeyboardDefaults() {
+        config.sourceKey = 'qwerty'; config.tgt = 'default';
+        config.sourceJsonMap = null; config.targetJsonMap = null; config.draggedMap = null;
+        syncCustomOptions();
+    }
+
+    function mapFitsHw(map, hw) {
+        return !!map && HARDWARE[hw].pos.every(p => map[p] !== undefined);
+    }
+
+    // Safety net: if the active source/target no longer fits the current board
+    // (stale saved settings, edited storage, etc.), fall back to the defaults.
+    function sanitizeLayoutForHw(silent) {
+        const hw = config.hw; let reset = false;
+        if (config.sourceKey === 'custom_json' && !mapFitsHw(config.sourceJsonMap, hw)) { config.sourceKey = 'qwerty'; config.sourceJsonMap = null; reset = true; }
+        if (config.tgt === 'custom_json' && !mapFitsHw(config.targetJsonMap, hw)) { config.tgt = 'default'; config.targetJsonMap = null; reset = true; }
+        if (config.tgt === 'custom_dragged' && !mapFitsHw(config.draggedMap, hw)) { config.tgt = 'default'; config.draggedMap = null; reset = true; }
+        const named = HARDWARE[hw].layouts;
+        if (config.sourceKey !== 'custom_json' && !named[config.sourceKey]) { config.sourceKey = 'qwerty'; reset = true; }
+        if (!['default', 'custom_json', 'custom_dragged'].includes(config.tgt) && !named[config.tgt]) { config.tgt = 'default'; reset = true; }
+        if (reset) {
+            saveConfig();
+            if (DOM.sourceSelect && DOM.sourceSelect.options.length) syncCustomOptions();
+            if (!silent) showToast('Layout did not fit this keyboard - reset to defaults.');
+        }
+        return reset;
+    }
+
+    function switchHardware(hw) {
+        if (!HARDWARE[hw]) hw = 'go60';
+        const changedLayout = config.sourceKey !== 'qwerty' || config.tgt !== 'default';
+        config.hw = hw;
+        resetToKeyboardDefaults();
+        saveConfig();
+        DOM.hwSelect.value = hw;
+        syncKbUrl();
+        initKeyboard();
+        if (changedLayout) { showToast(`${HARDWARE[hw].name}: layout reset to defaults`); restartCurrentMode(); }
+    }
 
     function setPref(key, val) {
         config[key] = val; syncToggleUI(key, val); saveConfig();
@@ -864,6 +947,7 @@
             if (data && data.keyboard) {
                 const kb = String(data.keyboard).toLowerCase();
                 ['glove80','go60','corne','voyager'].forEach(k => { if(kb.includes(k)) hw = k; });
+                if (kb.includes('orca')) hw = 'orcaecho';
             }
             
             let firstLayer = null;
@@ -897,7 +981,8 @@
             return;
         }
 
-        config.hw = hw; DOM.hwSelect.value = hw;
+        if (hw !== config.hw) { config.hw = hw; resetToKeyboardDefaults(); }
+        DOM.hwSelect.value = hw;
         if (type === 'source') {
             config.sourceJsonMap = newMap;
             if(!Array.from(DOM.sourceSelect.options).find(opt => opt.value === 'custom_json')) DOM.sourceSelect.add(new Option('Custom JSON', 'custom_json'));
@@ -919,7 +1004,7 @@
         if(hw === 'ansi60') return ['K21','K22','K23','K24','K27','K28','K29','K2A'].includes(pos);
         if(hw === 'glove80') return ['LH_C5R4','LH_C4R4','LH_C3R4','LH_C2R4','RH_C2R4','RH_C3R4','RH_C4R4','RH_C5R4'].includes(pos);
         if(hw === 'go60') return ['LH_C5R3','LH_C4R3','LH_C3R3','LH_C2R3','RH_C2R3','RH_C3R3','RH_C4R3','RH_C5R3'].includes(pos);
-        if(hw === 'corne' || hw === 'voyager') return ['L_C1R1','L_C2R1','L_C3R1','L_C4R1','R_C1R1','R_C2R1','R_C3R1','R_C4R1'].includes(pos);
+        if(hw === 'corne' || hw === 'voyager' || hw === 'orcaecho') return ['L_C1R1','L_C2R1','L_C3R1','L_C4R1','R_C1R1','R_C2R1','R_C3R1','R_C4R1'].includes(pos);
         return false;
     }
 
@@ -999,6 +1084,7 @@
     }
 
     function initKeyboard() {
+        sanitizeLayoutForHw();
         state.currentMap = currentTargetMap();
         state.sourceMap = buildMap(config.hw, config.sourceKey, 'source');
 
@@ -1020,6 +1106,27 @@
             minX = Math.min(minX, nx); maxX = Math.max(maxX, nx);
             minY = Math.min(minY, ny); maxY = Math.max(maxY, ny);
         }
+
+        (HARDWARE[hw].deco || []).forEach(d => {
+            const el = document.createElementNS("http://www.w3.org/2000/svg", d.shape === 'circle' ? 'ellipse' : 'rect');
+            const dx = d.x * U, dy = d.y * U, dw = d.w * U, dh = d.h * U;
+            if (d.shape === 'circle') {
+                el.setAttribute("cx", dx + dw / 2); el.setAttribute("cy", dy + dh / 2);
+                el.setAttribute("rx", dw / 2); el.setAttribute("ry", dh / 2);
+            } else {
+                el.setAttribute("x", dx); el.setAttribute("y", dy);
+                el.setAttribute("width", dw); el.setAttribute("height", dh); el.setAttribute("rx", 8);
+            }
+            el.setAttribute("class", "deco-shape");
+            let dcx = dx, dcy = dy, dang = 0;
+            if (d.r) {
+                dcx = (d.rx !== undefined ? d.rx : d.x) * U; dcy = (d.ry !== undefined ? d.ry : d.y) * U; dang = d.r;
+                el.setAttribute("transform", `rotate(${d.r}, ${dcx}, ${dcy})`);
+            }
+            DOM.keyboardSvg.appendChild(el);
+            updateBounds(dx, dy, dcx, dcy, dang); updateBounds(dx + dw, dy, dcx, dcy, dang);
+            updateBounds(dx, dy + dh, dcx, dcy, dang); updateBounds(dx + dw, dy + dh, dcx, dcy, dang);
+        });
 
         geo.forEach((k, i) => {
             const p = posArray[i];
@@ -1769,11 +1876,12 @@ if (state.testCompleted) {
         DOM.targetSelect.insertBefore(new Option('Default (Same as Source)', 'default'), DOM.targetSelect.firstChild);
 
         loadConfig();
+        applyKbParam();
         if (!LANGUAGES[config.lang]) config.lang = 'en';
         syncLangUI(config.lang); applyRTL(); updateModeButtonsForLang();
         DOM.langSelect.onchange = (e) => { setLang(e.target.value); };
 
-        DOM.hwSelect.onchange = (e) => { setPref('hw', e.target.value); };
+        DOM.hwSelect.onchange = (e) => { switchHardware(e.target.value); };
         DOM.sourceSelect.onchange = (e) => {
             setPref('sourceKey', e.target.value);
             state.sourceMap = buildMap(config.hw, e.target.value, 'source');

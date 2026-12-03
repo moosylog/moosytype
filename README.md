@@ -35,7 +35,7 @@ Instead of making you guess where your keys are, it shows a live, interactive ma
 
 ## ✨ Key Highlights
 
-* **Visualize Your Split Keyboard:** Map your Glove80, Go60, Corne, or Voyager in QWERTY, Colemak-DH, Dvorak, or any custom layout.
+* **Visualize Your Split Keyboard:** Map your Glove80, Go60, Orca Echo, Corne, or Voyager in QWERTY, Colemak-DH, Dvorak, or any custom layout.
 * **Test Drive Before Flashing:** Practice any QWERTY alternative safely in your browser *before* flashing it to your keyboard's firmware.
 * **Monkeytype-Inspired Experience:** Train inside a clean, beautiful, and instantly familiar fluid interface.
 * **Algorithmic Mistake Tracking:** Automatically generate targeted practice sessions to isolate and fix your weakest keys.
@@ -52,7 +52,21 @@ Instead of making you guess where your keys are, it shows a live, interactive ma
 * MoErgo Go60  
 * Corne (42-key)  
 * ZSA Voyager  
+* Keychron Orca Echo (49-key)  
 * Standard ANSI 60%  
+
+### 🔗 Launch Links
+
+Add `?kb=` to the URL to open a specific board (the choice is also written back to the URL, so it's shareable):
+
+| Keyboard | Launch link | `kb` value |
+|---|---|---|
+| MoErgo Go60 | [?kb=go60](https://moosylog.github.io/moosytype/?kb=go60) | `go60` |
+| MoErgo Glove80 | [?kb=glove80](https://moosylog.github.io/moosytype/?kb=glove80) | `glove80` |
+| Corne (42-key) | [?kb=corne](https://moosylog.github.io/moosytype/?kb=corne) | `corne` |
+| ZSA Voyager | [?kb=voyager](https://moosylog.github.io/moosytype/?kb=voyager) | `voyager` |
+| Keychron Orca Echo | [?kb=orca](https://moosylog.github.io/moosytype/?kb=orca) | `orca` (or `orcaecho`, `echo`) |
+| Standard ANSI 60% | [?kb=ansi60](https://moosylog.github.io/moosytype/?kb=ansi60) | `ansi60` |
 
 ---
 

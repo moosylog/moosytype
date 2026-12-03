@@ -662,7 +662,7 @@
        ========================================================================== */
     let config = {
         lang: 'en',
-        hw: 'go60', sourceKey: 'qwerty', tgt: 'default', wordCount: '25', timed: '0', mode: 'words',
+        hw: 'ansi60', sourceKey: 'qwerty', tgt: 'default', wordCount: '25', timed: '0', mode: 'words',
         showKb: true, homerow: false, keypress: true, hints: true,
         mirror: false, sound: true, debug: false,
         sourceJsonMap: null, targetJsonMap: null, draggedMap: null
@@ -716,7 +716,7 @@
     function loadConfig() {
         const saved = localStorage.getItem('moosytype_cfg');
         if (saved) { try { config = { ...config, ...JSON.parse(saved) }; } catch(e) { console.warn('Bad saved config, using defaults'); } }
-        if (!HARDWARE[config.hw]) config.hw = 'go60';
+        if (!HARDWARE[config.hw]) config.hw = 'ansi60';
         sanitizeLayoutForHw(true);
         
         DOM.hwSelect.value = config.hw;
@@ -796,7 +796,7 @@
     }
 
     function switchHardware(hw) {
-        if (!HARDWARE[hw]) hw = 'go60';
+        if (!HARDWARE[hw]) hw = 'ansi60';
         const changedLayout = config.sourceKey !== 'qwerty' || config.tgt !== 'default';
         config.hw = hw;
         resetToKeyboardDefaults();
